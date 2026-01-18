@@ -1,4 +1,4 @@
-  # ruby pure oop
+# ruby pure oop
 # immutable and mutable featuring strings in JS and ruby
 # Class.methods and object.methods in ruby
 # what's method chaining in ruby
@@ -7,7 +7,7 @@
 
 #inheritance tree in ruby
 
-###############  ####
+############### ####
 
 #BasicObject
 #   └── Object
