@@ -1,0 +1,13 @@
+# IDE files
+.idea/
+.vscode/
+
+# Debug files
+.byebug_history
+
+# OS files
+.DS_Store
+
+# Logs
+*.log
+

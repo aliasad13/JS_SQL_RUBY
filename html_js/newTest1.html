@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+</head>
+<body>
+<form id="registrationForm" novalidate>
+    <h2>Registration Form</h2>
+
+    <div class="form-group">
+        <label for="username">Username</label>
+        <input type="text" id="username" required>
+        <div class="error" id="username-error">username must be at least 3 characters</div>
+    </div>
+
+    <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" required>
+        <div class="error" id="email-error">Please enter a valid email</div>
+    </div>
+
+    <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" required>
+        <div class="error" id="password-error">Password must be at least 4 characters</div>
+    </div>
+
+    <div class="form-group">
+        <label for="confirm-password">Confirm Password</label>
+        <input type="password" id="confirm-password">
+        <div class="error" id="confirm-password-error">Passwords do not match</div>
+    </div>
+
+    <div class="form-group">
+        <label for="country">Country</label>
+        <select id="country" required>
+            <option value="">Select A Country</option>
+            <option value="india">India</option>
+            <option value="usa">USA</option>
+            <option value="uk">United Kingdom</option>
+            <option value="australia">Australia</option>
+            <option value="germany">Germany</option>
+        </select>
+        <div class="error" id="country-error">Please select a country</div>
+    </div>
+    <button id="submit">Register</button>
+    <div id="success-message" style="display: none;">Registration successful!</div>
+</form>
+
+<script>
+ const form = document.getElementById('registrationForm')
+ const username = document.getElementById('username')
+ const usernameError = document.getElementById('username-error')
+ const emailError = document.getElementById('email-error')
+ const passwordError = document.getElementById('password-error')
+ const confirmPasswordError = document.getElementById('confirm-password-error')
+ const countryError = document.getElementById('country-error')
+ const password = document.getElementById('password')
+ const successMessage = document.getElementById('success-message')
+
+ username.addEventListener('input', (e) => {
+     if(e.target.value.length < 3){
+         usernameError.style.display = 'block';
+     }else{
+         usernameError.style.display = 'none';
+     }
+ })
+
+form.addEventListener('submit', (e) => {
+
+    let errors = [];
+
+    e.preventDefault();
+    form.querySelectorAll('input, select').forEach((value) => {
+
+        if(value.id === 'username') {
+            if(value.value.length < 3) {
+                usernameError.style.display = 'block';
+                errors.push('Username must be at least 3 characters');
+            } else {
+                usernameError.style.display = 'none';
+            }
+        }
+
+        if(value.id === 'email') {
+            if(!value.value.includes('.com')) {
+                emailError.style.display = 'block';
+                errors.push('Email must include .com');
+            } else {
+                emailError.style.display = 'none';
+            }
+        }
+
+        if(value.id === 'password') {
+            if(value.value.length < 4) {
+                passwordError.style.display = 'block';
+                errors.push('Password must be at least 4 characters');
+            } else {
+                passwordError.style.display = 'none';
+            }
+        }
+
+        if(value.id === 'confirm-password') {
+            if(value.value !== password.value) {
+                confirmPasswordError.style.display = 'block';
+                errors.push('Passwords do not match');
+            } else {
+                confirmPasswordError.style.display = 'none';
+            }
+        }
+
+        if(value.id === 'country') {
+            if(!value.value) {
+                countryError.style.display = 'block';
+                errors.push('Please select a country');
+            } else {
+                countryError.style.display = 'none';
+            }
+        }
+    });
+    if( errors.length === 0) {
+        successMessage.style.display = 'block';
+        form.reset();
+        setTimeout(() => {
+            successMessage.style.display = 'none';
+        }, 3000);
+
+    }else{
+        successMessage.style.display ='none'
+    }
+})
+</script>
+</body>
+</html>

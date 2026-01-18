@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <title>Example using .children in JavaScript</title>
+</head>
+<body>
+<div class="parent">
+    <div id="parentElement">
+        <p>Child 1</p>
+        <p>Child 2</p>
+        <p>Child 3</p>
+        <input type="checkbox" id="button-checkbox"> Hide
+        <button id="button">Click Me</button>
+    </div>
+</div>
+<!--// javascript-->
+<!--to add jquery library-->
+<script type="text/javascript" >
+    document.addEventListener('DOMContentLoaded', function() {
+        let i = 0;
+        // let button = document.getElementById('button')
+        let parentElement  = document.getElementById('parentElement')
+        // button.disabled = true; //grays out button and disable
+        // button.style.pointerEvents = 'none'; // makes the button unclickable but doesnt gray out
+        const logger = (e) => { // changing into a variable so that we can use removeEventListener
+            if (e.key === 'Enter' || e.key === 'ArrowUp') {
+                i++;
+                console.log(i);
+                console.log(e);
+                console.log(e.type);
+                console.log(e.target);
+                if (i % 2 === 0) {
+                    parentElement.style['backgroundColor'] = 'red';
+                    $('body')[0].style.backgroundColor = 'black'
+                } else {
+                    parentElement.style['backgroundColor'] = 'green';
+                    $('body')[0].style.backgroundColor = 'white'
+                }
+            }
+        }
+        document.addEventListener('keydown', logger); //we are referencing the above function, in keydown the fn has to be executed. if we use (), it will be executed immediately
+
+        let button = document.getElementById('button')
+        let checkbox = document.getElementById('button-checkbox')
+
+        checkbox.onclick = (e) => { // can be written like this instad of addEvenListener, can also use onclick, onchange, ...
+            if (checkbox.checked){   // e has a property called e.target, here its is checkbox, it can ber written as e.target.checked
+                button.style['display'] = 'none';
+            }else{
+                button.style['display'] = 'block';
+            }
+        }
+
+    })
+
+</script>
+<!--$(document).ready(()=>{})-->
+<!--document.addEventListener('DOMContentLoaded', function(){-->
+<!--})-->
+<!--jquery-->
+<!--<script type="text/javascript">-->
+<!--    $(document).ready(function (){ // can use arrow fns also-->
+<!--        let i = 0;-->
+<!--        let button = $('#button')-->
+<!--        let parentElement = $('#parentElement')-->
+
+<!--        // button.click(function (e-->
+<!--        // button.prop('disabled', true);-->
+<!--        // button.css('pointer-events', 'none')-->
+
+<!--        $(document).keypress((e) => {-->
+<!--            if (e.key === 'Enter' || e.key === 'ArrowUp'){-->
+<!--                i++-->
+<!--                console.log(i);-->
+<!--                if (i % 2 === 0) {-->
+<!--                    parentElement.css('backgroundColor', 'red')-->
+<!--                } else{-->
+<!--                    parentElement.css('backgroundColor', 'green')-->
+<!--                }-->
+<!--            }-->
+<!--        })-->
+
+
+<!--        // make the button disappera on checkbox click-->
+<!--    })-->
+
+<!--    let button = $('#button')-->
+<!--    let checkbox = $('#button-checkbox')-->
+<!--    checkbox.click((e) => {-->
+<!--        if (!checkbox.is(':checked')){  // or checkbox.prop('checked')-->
+<!--            button.css('display', 'flex')-->
+<!--        }else{-->
+<!--            button.css('display','none')-->
+<!--        }-->
+<!--    })-->
+<!--</script>-->
+</body>
+</html>
