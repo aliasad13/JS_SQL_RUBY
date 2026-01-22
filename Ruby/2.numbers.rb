@@ -70,12 +70,17 @@
 # puts Prime.first 9
 
 
-
-
-
-def twice(number)
-  return unless number.is_a?(Numeric)
-end
+# def greet
+#   yield
+# end
+#
+# greet {puts "Yello"}
+#
+# def greet_with_name(name)
+#   yield(name)
+# end
+#
+# greet_with_name('David'){|name| puts "Yello, #{name}"}
 
 # def double(number)
 #   yield(number)

@@ -8,20 +8,17 @@
 #   end
 # end
 #
-# def name_and_age_checker2(age)
-#   case age
-#   when age > 18
-#     puts "Adult"
-#   when age < 18
-#     puts "Teen"
-#   else
-#     puts "unknown"
-#   end
-# end
-# name_and_age_checker("Amy", 32)
-# name_and_age_checker2(32)
-#
-# # the case statement is wrong because, case statemetn should use somthing like case name === "amy" or case age === 18, donot use if for >, <, ..
+def name_and_age_checker2(age)
+  case age
+  when 51..Float::INFINITY then puts 'old aged'
+  when 35..50 then puts 'middle aged'
+  when 18..35 then puts 'adult'
+  when 0..17 then puts 'teen'
+  else
+    puts "unknown"
+  end
+end
+name_and_age_checker2(52)
 
 # a = nil
 # b = false

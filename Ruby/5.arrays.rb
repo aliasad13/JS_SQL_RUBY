@@ -1,9 +1,54 @@
+# RANGE OPERATOR
+
+=begin
+
+1. 1..10 creates a Range object, not an Array
+    range.class => Range
+2. A Range is its own data type in Ruby that represents a sequence of values.
+    It's more memory-efficient than an array because it doesn't actually store all the values ,
+    it just knows the start and end points.
+
+convert range to array => 1..10.to_a
+
+3. used mainly in case statements
+
+case value
+when 1..10 then
+when 10..20 then
+
+=end
+
+class Customer
+  def initialize(first_name, last_name)
+    @first_name = first_name
+    @last_name = last_name
+  end
+
+  def full_name
+    @first_name + ' ' + @last_name
+  end
+
+  def object
+    self.inspect
+  end
+end
+
+customer1 = Customer.new('Reece', 'James')
+puts customer1.full_name
+puts customer1.object
+
+
 
 # range = 1..20
+#
+#
 # array = range.to_a
 # shuffled_array = array.shuffle
 # print shuffled_array
 # puts
+
+
+range = 2..20
 
 # print (1..20).to_a
 # puts (1..20).class
@@ -199,22 +244,22 @@
 #
 # puts ARRAY.inspect
 
-
-array = [1,2,3,4,5]
-array1 = array.dup #keeps the original array's value
-array2 = array
-
-array << 7
-
-puts array.inspect #[1, 2, 3, 4, 5, 7]
-puts array1.inspect #[1, 2, 3, 4, 5] => no change to initial array
-puts array2.inspect #[1, 2, 3, 4, 5, 7]
-
-array.delete(2)
-puts
-puts array.inspect # [1, 3, 4, 5, 7]
-puts array1.inspect # [1, 2, 3, 4, 5] => no change to initial array
-puts array2.inspect # [1, 3, 4, 5, 7]
+#
+# array = [1,2,3,4,5]
+# array1 = array.dup #keeps the original array's value
+# array2 = array
+#
+# array << 7
+#
+# puts array.inspect #[1, 2, 3, 4, 5, 7]
+# puts array1.inspect #[1, 2, 3, 4, 5] => no change to initial array
+# puts array2.inspect #[1, 2, 3, 4, 5, 7]
+#
+# array.delete(2)
+# puts
+# puts array.inspect # [1, 3, 4, 5, 7]
+# puts array1.inspect # [1, 2, 3, 4, 5] => no change to initial array
+# puts array2.inspect # [1, 3, 4, 5, 7]
 
 
 
