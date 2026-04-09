@@ -1,6 +1,7 @@
 #Struct
-#
-# structs are light weight classes that we can create on the go.
+
+# struct is part of ruby's core library
+# structs and ostructs are light weight classes that we can create on the go.
 # we dont have to go trough the syntax and create the class, set attributes, attr_accessor,...
 # if we use the struct.class, it will give Class
 # the thing with struct is that we have to give the attributes while we define structs
@@ -25,7 +26,8 @@ puts fortuner.car_name
 
 # OpenStruct
 
-#open struct in ruby is similar to struct except that we dont have to provide the attributes initialization.
+# part of ruby's standard library, we need to require it
+# open struct in ruby is similar to struct except that we dont have to provide the attributes initialization.
 # Both Struct and Openstruct are classes in ruby
 # When you create an OpenStruct object, you're creating an instance of this OpenStruct class,
 # just like you would create an instance of any other class in Ruby.
@@ -39,6 +41,7 @@ puts fortuner.car_name
 #with openstruct, we skip all these steps and create the object directly
 
 require 'ostruct'
+
 animal = OpenStruct.new
 animal.type = "dog"
 animal.breed = 'lab'
@@ -51,3 +54,9 @@ puts animal
 
 #With OpenStruct, you’re creating an object directly without predefining a class or attributes.
 # This object can have attributes dynamically added, modified, or removed at any time.
+#
+#
+# QN: if with structs we can easily create classes, objects, etc without the hassle of going throeugh def initialize, etc,
+# why do we use classes intead of structs
+#
+# ANS: Struct doesnt provide us with many oop tools like inheritance, encapsulation, etc

@@ -1,16 +1,28 @@
+#
+# def greet
+#   "hello"
+# end
+#
+# name = ->{"name is john"}
+#
+#
 # my_hash = {
-#   brand: "Toyota",
-#   "model" =>  "Fortuner",
-#   :year => 2019,
-#   features: {
-#     abs: true,
-#     automatic: true,
-#     sunroof: true,
-#     adas: false,
-#   }
+# brand: "Toyota",
+# "model" =>  "Fortuner",
+# :year => 2019,
+# features: {
+#   abs: true,
+#   automatic: true,
+#   sunroof: true,
+#   adas: false,
+#   },
+# method: greet,
+# name: name
 # }
 #
+#
 # puts my_hash.inspect
+
 
 # new_hash = Hash.new("no value found")
 #
@@ -21,6 +33,11 @@
 # puts new_hash["abc"].inspect
 # puts new_hash.inspect
 
+# QN: Now if I create a hash named new_hash new_hash = {home: 'Orlando'}, will it add the key and value to the existing hash
+# or will it create a new hash object leaving the old hash object unreferenced
+
+# ANS: a new hash object is created that leaves the old one unreferenced and later garbage collected
+
 # new_hash1 = {
 #   :name => "Amy",
 #   age: 20
@@ -29,7 +46,14 @@
 # new_hash.each { |key, value| print ("key = #{key} value = #{value} \n") }
 
 hash = { c: 1, a: 3, b: 2 }
-# puts hash.sort.inspect
+# puts hash.sort.inspect => gets sorted in decreasing order based on value
+# [[:a, 3], [:b, 2], [:c, 1]]
+# hash.sort.to_h
+# => {a: 3, b: 2, c: 1}
+# irb(main):050> hash.sort{|a, b| a <=> b}.to_h
+# => {a: 3, b: 2, c: 1}
+# irb(main):051> hash.sort{|a, b| b <=> a}.to_h
+# => {c: 1, b: 2, a: 3}
 # puts
 # puts hash.sort.to_h.inspect
 # puts
@@ -75,6 +99,7 @@ hash = { c: 1, a: 3, b: 2 }
 # array1 = [1,2,3,4]
 # array2 = ['a', 'b', 'c', 'd']
 # array3 =array1.zip(array2)
+
 # puts array3.inspect
 # puts array3.to_h.inspect
 
@@ -107,7 +132,8 @@ hash = { c: 1, a: 3, b: 2 }
 # puts :hello.object_id #1024028
 
 
-# string_az = Hash[(:a..:z).to_a.zip((1..25).to_a)] #first way to convert array of arrays to hash
+# string_az = Hash[(:a..:z).zip((1..25)] #first way to convert array of arrays to hash
+# Hash[(:a..:z).zip((1..25)] is same as (:a..:z).zip((1..25).to_h
 # puts string_az.inspect
 #
 # puts
@@ -273,3 +299,12 @@ hash = { c: 1, a: 3, b: 2 }
 
 # require 'prime'
 # puts Prime.first(9)
+
+
+#things I forgot
+#
+#
+# .intern => to convert string to symbol
+# upto, downto
+
+#||= => conditional assignment operator

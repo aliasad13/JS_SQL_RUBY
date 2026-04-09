@@ -3,6 +3,73 @@
 # Class.methods and object.methods in ruby
 # what's method chaining in ruby
 # why is it better to use symbols in hashes instead if strings
+#
+#
+
+=begin
+
+QN: IS RUBY A COMPILED LANGUAGE OR AN INTERPRETED LANGUAGE
+
+ANS: A compiled languauge is one that is compiled ahead of runtime. That is, it's converted from the high level
+programming language to the machine language that the machine can understand by the virtual machine ahead of runtime.
+Java, C are examples
+
+An interpreted language is one that does the translation and execuation line by line, no executable file is created and creates run time errors.
+
+In ruby, the compilation of the code actually happens before hand although no executable file is created.
+
+eeh.. then if ruby is a compiled language like C or Java, it wouldn't have supported meta programming.
+But we know one of ruby's specialities is its meta programming capanilities of creating classe, methods, and other objects
+ etc during run time.
+
+The reason is that, ruby is kind of like a hybrid of both.
+RUBY HAS BOTH A COMPILATION PHASE AND INTERPRETAION PHASE(both done by CRuby)
+
+
+how does this happen ?
+
+Ruby source => high level language
+   ↓ (CRuby parser/compiler in C)
+Bytecode => machine code
+   ↓ (CRuby VM interpreter loop in C)
+Execution
+
+
+Phase 1 — Compilation (syntax & structure) => done by CRuby parser/compiler in C
+
+at this point, YARV Reads the whole file Parses it Compiles it into bytecode instructions
+at this moment it only knows or only compiles the syntax of the code and structure.
+
+it doesnt know the meaning of it.
+it doesnt know about methods, it doesnt know objects, variables, references
+it doesnt know about monkey pacthes or classes being opened
+it doesnt know What code eval might define
+it doesnt know method missing
+it doesnt know which method the .send will call
+it doesnt know anything about dynamically created stuffs
+
+so, when we run the code by ruby filename.rb, it compiles it first at teh syntax level and if any error is found at syntax level
+it throws error.
+If no syntax error is found, the code is run.
+
+
+
+Phase 2 — Execution (interpretation) => done by CRuby VM interpreter loop in C => YARV(yet another virtual machine)
+                                      => RVM or Rbenv are version managers, not virtual machines, YARV is the virtual machine which is a core part of CRuby
+
+=> Now CRuby’s virtual machine starts executing the bytecode instruction by instruction, which is the interpretaion part
+During this phase:
+
+Lines run in order
+  methods are executed
+  presence and validity of methods, variables, classes, etc.
+  Runtime errors can occur
+
+errors like no method error happens during the interpretation phase while syntax erros happen at compilation phase
+
+As a result of this ruby supports dynamic or meta programming where these objects can be created at run time rather than being static.
+
+=end
 
 
 

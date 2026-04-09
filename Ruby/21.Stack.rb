@@ -1,4 +1,5 @@
-class Stack#LIFO
+class Stack # Exactly like an array with only push and pop.
+  # LIFO last in first out => an array that only have methods push(element), pop, peek => look at last element, is_empty?
   def initialize
     @stack = []  # Using an array to store stack elements
   end
@@ -14,7 +15,7 @@ class Stack#LIFO
     @stack.pop
   end
 
-  # Peek at the top element without removing it
+  # used to check which element will pop remove. IN stack and array its last, in queue its first. Peek at the top element without removing it
   def peek
     return nil if is_empty?
     @stack.last

@@ -37,6 +37,9 @@ SO WHAT ARE STACK AND HEAP
 it is stored within the object in heap memory. so is the case of class, global variables
 **************************
 
+
+
+
 => QN. if attrubutes of objects in class can be compared to columns in tables for an object in rails,
       why is that I can call object.name (where name is a column in rails) but not in a ruby normal class
 
@@ -135,6 +138,9 @@ Why Ruby feels “heap-heavy”?
 
 
 
+
+
+
 SO WHAT DOES THE ! in ruby do.
 
   SO the ! in ruby doesnt do anything specific. Its just a sign called bang that is used to warn us that
@@ -143,6 +149,7 @@ SO WHAT DOES THE ! in ruby do.
   1. some cases it will permanantly mutate the object in its memory location. like
      .slice!(), .gsub!, .reverse!, .flatten!, .map!, .select! etc
   2. raise an exception instead of failing silently (save!, update!) => raises exception instead of giving false
+  3. delete and delete_at are both mutating methods without !
 
   FREEZE AND !
     => ! cannot mutate objects if it's frozen. it thows FrozenError

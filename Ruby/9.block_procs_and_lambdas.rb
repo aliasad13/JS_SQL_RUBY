@@ -27,6 +27,7 @@
 #
 # greet2("Jake"){|name| puts "hello #{name}"}
 
+
 # def greet(name)
 #   yield
 # end
@@ -44,6 +45,12 @@ float_values = [1.2, 2.3, 4.1, 3.7]
 # #  float_values.map(&:floor) == float_values.map{|value| value.floor}
 # puts float_values.map(&:ceil).inspect
 
+floor_proc = Proc.new{|value| value.floor}
+ceil_lamba = lambda{|value| value.ceil}
+string_lambda = ->(value){value.to_s}
+values = [1.2, 1.5, 2.7, 2.9, 3.7, 5.4]
+
+puts values.map(&floor_proc)
 
 # # puts float_values.map(&:to_i) == float_values.map{|float_value| float_value.to_i} #true #what ever is given as symbol after & will be added to each element of the block
 # # puts float_values.collect(&:id) == float_values.map{|float_value| float_value.id} #true
@@ -201,11 +208,18 @@ end
 # fullname = -> { firstname + " " + lastname }; define_method :fullname, &fullname
 # fullname1 = Proc.new{ puts "Hello"} ; define_method :fullname1, &fullname1
 
+# & converts a proc to block and block back to proc
 # & converting proc to block
 
 multiply_proc = Proc.new{|x| x * 2}
 array = [1,2,3,4,5]
 puts array.map(&multiply_proc).inspect
+
+def block_to_proc(&block)
+  puts block.class
+end
+
+block_to_proc(&multiply_proc)
 
 
 # & converting block to proc
@@ -274,9 +288,29 @@ yield key word is used to pass a block to a method dynamically
 
 # convert a block to proc using &
 # Method that takes a block and converts it to a Proc
-def convert_block_to_proc(&block)
-  block.call("Hello from block!")
+# def convert_block_to_proc(&block)
+#   block.call("Hello from block!")
+# end
+#
+# convert_block_to_proc { |message| puts message }
+# Output: "Hello from block!"
+
+
+
+def proc_method
+  proc = Proc.new{return "proc"}
+  proc.call
+
+  "proc outsde"
+
 end
 
-convert_block_to_proc { |message| puts message }
-# Output: "Hello from block!"
+
+def lamda_method
+  lambda_name = ->{return 'lamda'}
+  lambda_name.call
+  "lambda_name outside"
+end
+
+puts proc_method
+puts lamda_method

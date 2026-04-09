@@ -149,22 +149,175 @@
 
 # 1 1 2 3 5 8 13 21
 
-current_number = 1
-prev_number = 1
+# current_number = 1
+# prev_number = 1
+#
+# while (prev_number <= 21)
+#   print ("#{prev_number} ")
+#
+#   next_number = current_number + prev_number
+#   prev_number = current_number
+#   current_number = next_number
+# end
 
-while (prev_number <= 21)
-  print ("#{prev_number} ")
+# i will be row number and j will be the column count
+#if j and i starts as the same, i = 1 or j = 1, the pattern will look like something below, a normal right triangle
+# if j and i starts in the extremes, the pattern will be the reversed triangle
+# 54321
+# 5432
+# 543
+# 54
+# 5
 
-  next_number = current_number + prev_number
-  prev_number = current_number
-  current_number = next_number
+# # =======================================================================================
+# # 1
+# # 12
+# # 123
+# # 1234
+# # 12345
+#
+# i = 1
+# while i <= 5
+#   j = 1
+#   while j <= i
+#     print j.to_s + ' '
+#     j += 1
+#   end
+#   puts
+#   i += 1
+# end
+# print "\n" * 10
+#
+# # =======================================================================================
+# #
+# # 5
+# # 54
+# # 543
+# # 5432
+# # 54321
+#
+#
+#
+# i = 5
+# while i >= 1
+#   j = 5
+#   while j >= i
+#     print j.to_s + ' '
+#     j-=1
+#   end
+#   puts
+#   i-=1
+# end
+#
+# print "\n" * 10
+# # =======================================================================================
+#
+# # 54321
+# # 5432
+# # 543
+# # 54
+# # 5
+#
+#
+# i = 1
+# while i <= 5
+#   j = 5
+#   while j >= i
+#
+#     print j.to_s + ' '
+#     j -= 1
+#   end
+#   puts
+#   i += 1
+# end
+#
+#
+#
+#
+#
+# print "\n" * 10
+# # =======================================================================================
+#
+# # 12345
+# # 1234
+# # 123
+# # 12
+# # 1
+#
+# i = 5
+# while i >= 1
+#   j = 1
+#   while j <= i
+#     print j
+#     j += 1
+#   end
+#   puts
+#   i -= 1
+# end
+#
+#
+# print "\n" * 10
+# ###################################################################################
+#
+# # asked for one interview
+# # 5
+# # 5 4
+# # 5 4 3
+# # 5 4 3 2
+# # 5 4 3 2 1
+# # 5 4 3 2
+# # 5 4 3
+# # 5 4
+# # 5
+#
+# i = 5
+# while i >= 1
+#   j = 5
+#   while j >= i
+#     print j.to_s + ' '
+#     j -= 1
+#   end
+#   puts
+#   i -= 1
+# end
+#
+# i = 2
+# while i <= 5
+#   j = 5
+#   while j >= i
+#     print j.to_s + ' '
+#     j -= 1
+#   end
+#   puts
+#   i += 1
+# end
+#
+# print "\n" * 10
+#
+# # ========================================================================================================
+#
+# #0 1 1 2 3 5 8 13 21
+# current_number = 1
+# previous_number = 0
+# output = []
+#
+# while previous_number <= 21
+#   output.push previous_number
+#   next_number = current_number + previous_number
+#
+#   previous_number = current_number
+#   current_number = next_number
+# end
+#
+# puts output.join(' ').inspect
+#
+#
+#
+
+array = [1,1,2,2,2,4,3,5,5,5,5,5,6,7]
+
+hash = Hash.new(0)
+array.each do |value|
+  hash[value] += 1
 end
-
-
-
-
-
-
-
-###################################################################################
-
+puts hash.inspect

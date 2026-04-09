@@ -1,5 +1,7 @@
-class Queue#FIFO
-  #same as stack, istead of pop we use shift
+
+class Queue
+#FIFO
+  #same as stack, instead of pop we use shift and peek will show first element
   def initialize
     @queue = []  # Using an array to store queue elements
   end

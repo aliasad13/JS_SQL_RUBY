@@ -25,10 +25,9 @@ def fractional_knapsack(items, capacity)
 
       total_value += item.value
       remaining_capacity -= item.weight
-    else
-      # Take the fraction of the remaining capacity
-      fraction = remaining_capacity.to_f / item.weight
-      total_value += item.value * fraction
+    else # if item weight > remaining capacity
+      fraction = remaining_capacity.to_f / item.weight # remaining weight /item weight gives the fraction of what I can add
+      total_value += remaining_capacity.to_f *  (item.value / item.weight)
       break  # Knapsack is full, break out of loop
     end
   end
@@ -36,16 +35,62 @@ def fractional_knapsack(items, capacity)
   total_value
 end
 
-Item = Struct.new(:weight, :value)
-items = [
-  Item.new(10, 60),  # weight, value
-  Item.new(20, 100),
-  Item.new(30, 120)
-]
-capacity = 50
 
-puts "Maximum value in knapsack: #{fractional_knapsack(items, capacity)}"  # Output: 240.0
+#
+# Item = Struct.new(:weight, :value)
+# items = [
+#   Item.new(10, 60),  # weight, value
+#   Item.new(20, 100),
+#   Item.new(30, 120)
+# ]
+# capacity = 50
 
+# puts "Maximum value in knapsack: #{fractional_knapsack(items, capacity)}"  # Output: 240.0
+
+
+Item = Struct.new(:weight, :price)
+
+item1 = Item.new(10, 60)
+item2 = Item.new(20, 100)
+item3 = Item.new(30, 120)
+
+items = [item1, item2, item3]
+
+
+def fractional_knapsack(items, capacity)  #rice, wheat, barley, dal, etc
+  items.sort_by{|item| -(item.price.to_f/item.weight)}
+
+  total_price = 0.0
+  remaining_capacity = capacity
+
+  items.each do |item|
+    if remaining_capacity >= item.weight
+      total_price += item.price
+      remaining_capacity -= item.weight
+    else
+      total_price += remaining_capacity * (item.price.to_f/ item.weight)
+    end
+  end
+
+  total_price
+end
+
+=begin
+Let’s say:
+
+Item weight	Item value	Remaining capacity
+  10 kg       $100  	      4 kg
+
+of the 10 kg item, only 4 kg can be added.
+
+so how can we find the price of the 4 kg item that can be added?
+
+10kg => 100
+4kg => x
+
+4kg = 4 * 100 / 10
+
+=end
 
 
 #A greedy algorithm is indeed an algorithmic paradigm that makes the locally optimal choice at each stage with the hope of finding a global optimum. Your description is quite accurate. Here are some key characteristics:

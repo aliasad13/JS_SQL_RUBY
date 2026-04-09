@@ -1,4 +1,4 @@
-# RANGE OPERATOR
+  # RANGE OPERATOR
 
 =begin
 
@@ -94,6 +94,9 @@ range = 2..20
 # # puts
 # print range2.to_a
 
+
+#shift => pop
+#unshift => push
 # array = (1..10).to_a.shuffle
 # array << [11,14] #shovel operator
 # array.push(12, 13, 15) #adds given elements to the end of the array
@@ -112,6 +115,14 @@ range = 2..20
 # array.prepend(10,11,12)
 # puts array.inspect
 
+# ............................................................................................
+# append and push are the same and unshift and prepend are the same
+# append and unshift were added to have a more english like terminology. push and pop are more data structure terminology
+# so is the case of map and collect, they are same, but collect is more english like terminlology
+#
+# push is faster than unshift, push is O(1) and unshift us 0(n)
+# becs it has to shift all elements one index forward and place the element before
+#....................................................................................................
 #
 # array = (1..10).to_a
 # last_elements = array.pop(2)
@@ -154,6 +165,11 @@ range = 2..20
 
 # array1 = [1,2,3]
 # array2 = [3,4,5]
+#
+# array1 + array2 => [1,2,3,3,4,5]
+# array 1 | array2 =>[1,2,3,4,5]
+# array 1 & array2 => [3]
+# array 1 - array2 => [1,2]
 
 #Union
 
@@ -200,7 +216,7 @@ range = 2..20
 
 
 # array = (1..5).to_a
-# new_array = array.map{|element| element * 2}
+# new_array = array.map{|element| element * 2} => map and collect are one and the same
 # new_array1 = array.collect{|element| element * 2}
 # new_array2 = array.select{|element| element.even?}
 # new_array3 = array.find{|element| element.even?}
@@ -246,7 +262,7 @@ range = 2..20
 
 #
 # array = [1,2,3,4,5]
-# array1 = array.dup #keeps the original array's value
+# array1 = array.dup # creates a new object in heap copying the elements of the original object. both variables array1 and array point to different objects
 # array2 = array
 #
 # array << 7

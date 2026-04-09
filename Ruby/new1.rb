@@ -11,6 +11,9 @@ end
 
 puts palindrome('12').inspect
 
+
+#an armstrong number is a number whose sum of digits cubed is the number itself
+
 def armstrong_number_check(number)
   number_array = number.to_s.split('')
   sum = 0
@@ -50,6 +53,23 @@ def nth_fibonacci(n)
 end
 puts "nth fib: #{nth_fibonacci(7)}"
 
+# index of x in fibonnacci
+#
+def fibonacci_index(number)
+  array = []
+  array[0] = 0
+  array[1] = 1
+  i = 2
+  while(array[i - 1] <= number)
+    array[i] = array[i - 1] + array[i - 2]
+    i += 1
+  end
+  array.index(number)
+end
+
+
+puts fibonacci_index(55).inspect
+
 
 def factorial(number)
   product = 1
@@ -61,6 +81,23 @@ end
 
 puts factorial(4)
 
+# def factorial(n)
+#   product = 1
+#
+#   i = 1
+#   while i <= n
+#     product = product * i
+#
+#     i += 1
+#   end
+#
+#   product
+# end
+
+
+
+#120 is the factorial of which number
+#
 def reverse_factorial(number)
   product = 1
   (2...number).each do |element|

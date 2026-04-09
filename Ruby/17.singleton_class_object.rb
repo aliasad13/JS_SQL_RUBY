@@ -66,3 +66,11 @@ end
 greet do |object|
   puts "#{object} hello"
 end
+
+class String
+  def shout
+    "#{self.upcase}!!!!"
+  end
+end
+
+puts "hi".shout

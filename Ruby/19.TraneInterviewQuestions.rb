@@ -1,36 +1,29 @@
 #1. we have two classes, how can u access an attribute of first_class object inside the second class(pass the object of first clas to second class)
 
 
-class Upper
-  attr_accessor :first_name
-  def initialize(first_name)
-    @first_name = first_name
-  end
+class A
+  attr_reader :name
 
-  def hello(name)
-    "hello #{name}"
+  def initialize(name)
+    @name = name
   end
 
 end
 
-upper_object = Upper.new('first_name_upper')
-
-
-
-class Lower
-  attr_accessor :upper_obj
-  def initialize(upper_obj)
-    @upper_obj = upper_obj
+class B
+  def initialize(object)
+    @object = object
   end
 
-  def upper_obj
-    @upper_obj.first_name
+  def class_a_obj_name
+    @object.name
   end
-
 end
 
-lower_obj = Lower.new(upper_object)
-puts lower_obj.upper_obj
+obj_a = A.new('abc')
+obj_b = B.new(obj_a)
+puts obj_b.class_a_obj_name
+
 
 #explain mvc and inheritance
 

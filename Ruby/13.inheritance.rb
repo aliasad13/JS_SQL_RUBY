@@ -1,59 +1,108 @@
-class Upper
-  def initialize(firstname, lastname)
-    @firstname = firstname + " upper"
-    @lastname = lastname + " upper"
-    puts "#{firstname} - #{lastname}"
+class Super
+
+  def initialize(first_name, last_name)
+    @first_name = first_name
+    @last_name = last_name
   end
 
-  def fullname
-    @firstname + " " + @lastname + " - " + "Upper"
+  def full_name
+    "#{@first_name} #{@last_name}"
   end
 
-  def hello
-    "Hello "
+  def full_name_2
+    "#{@first_name} #{@last_name} - Super"
+  end
+
+  def bio(age, place)
+    "Hi, my name is #{full_name}, #{age.to_s} years old from #{place}"
+  end
+
+  def self.singleton_check
+    "yooo"
   end
 
 end
 
-class Lower < Upper
-  def initialize(firstname, lastname)
-    super #calls the initialize method of Upper, now upper and lower are sharing the same initialize, we cannot add any more parameters. if we do not call super, this class can have its own initialize and can have any no. of args
-  @firstname = firstname + " lower" #if we give this first_name here, it will override the first name in Upper, else it will take the one from super class.
-    # @lastname = lastname + "lower"
+class Sub < Super
+  # def initialize(first_name, last_name) #when u want the child to be exactly initialised like the parent
+  #   super                                # adding super here is like repcaing super with @first_name = first_name
+  #                                                                                        @last_name = last_name
+  # end
+  #
+  # def initialize(first_name, last_name) #when u want the child to be initialised like the parent with a few additions
+  #   super
+  #   @first_name = first_name + " low"
+  # end
+  #
+  def initialize(first_name, last_name, middle_name) #when u want the child to be completely different initialised
+    @first_name = first_name
+    @last_name = last_name
+    @middle_name = middle_name
   end
 
-  # def initialize(name, age) # without super
-  #   @name = name
-  #   @age = age
+  def full_name_2
+    "#{@first_name} #{@last_name} - #{@middle_name} Lower"
+  end
+
+  # def full_name
+  #   "just overriding parent method full name"
   # end
 
-  def fullname
-    super #looks for another methods with same name in Upper
+  def bio(age, place)
+    super # => same as super(age, place), passes all arguments
+    # super() => passes no arguments. causes argument error
+  rescue => e
+    puts "error => #{e}"
+    puts "error backtrace => #{e.backtrace}"
+    puts "error full_message => #{e.full_message}"
   end
-
-  def age_and_name
-    hello + " " + fullname #fetching a method from Upper easily, first it looks for the method here, if noe found goes to upper.
-    # In JS u have to mention super.method name to fetch a method from parent
-  end
-
-  def first_name_in_lower
-    @firstname
-  end
-
-  def last_name_in_lower
-    @lastname
-    #since I dont give @lastname in Lower's initialize it will take the uppers @last_name as we have 'super' in initialize
-  end
-
-  def nothing; end
-
 end
 
-lower1 = Lower.new('a', 'b')
-puts lower1.fullname #alower bupper - Upper => since we have only @firstname in lower, it will override @firstname from lower, and take @lastname from upper
-puts lower1.age_and_name
-puts lower1.first_name_in_lower
-puts lower1.last_name_in_lower
+super_object = Super.new('super', 'super')
+sub_object = Sub.new('sub', 'sub', 'sub')
+
+puts super_object.full_name
+puts super_object.full_name_2
+puts sub_object.full_name
+puts sub_object.full_name_2
+puts sub_object.bio('18', 'Orlando')
+
+#if we call a method on a child, first it will look in child class, if not present it will look in parent class
+
+
+
+puts Super.singleton_methods # => singleton_check
+puts Sub.singleton_methods # => singleton_check
+puts Super.singleton_check # => since classes are also objects, the class methods are singleton methods
+                            # => classes become singleton objects
+
+# in ruby, not just the instance methods are inherited, the class methods are also inherited.
+# But the inheritance of class methods happens through singleton class hierarchy. That is
+# child.singleton_class < parent.singleton_class
+# that is the singleton methods of parent class is available for child class also
+
+# what's a singleton object and a singleton' class
+# a singleton object
+
+def sub_object.costume
+  "red cape"
+end
+
+puts "costume => #{sub_object.costume}" # => singleton object => A singleton object is an object that has its own method(any object wih its on method is a single ton object => classes also)
+# puts super_object.costume => undefined method
+# so what happened here is when we created singleton object super_object.costume,
+# ruby secretly creates a class just for the object super_object and the method is stored inside it, this is called a singleton class
+# Method lookup becomes: super_object → super_object’s singleton class → Dog → Object → Kernel → BasicObject
+#
+# a singleton class is a secret class that ruby creates to store the singleton methods of a singleton object
+puts "singleton_class => #{sub_object.singleton_class}"
+
+
+
+# class methods or singleton methods of the class
+
+#since class is also an object of Class, and the class has class methods,
+# the class methods are singleton methods of the class and classes are singleton objects
 
 
 #MULTIPLE INHERITANCE IN RUBY
