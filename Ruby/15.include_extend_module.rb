@@ -33,7 +33,7 @@ end
 
 obj = C1.new
 puts obj.greet
-puts C1.greet
+# puts C1.greet
 puts
 puts "====="*20
 # ancestoral chain or method look up chain
@@ -56,11 +56,14 @@ puts C2.ancestors
 
 
 module M1
-  def self.included(base)  # base where it is included
-    puts "===========================#{base}"  #class where it is included
-    base.extend(ClassMethods)
-    base.class_eval do
+  def self.included(base)  # include this module in the class
+    puts "=========================== base #{base}"  #class where it is included
+    puts "=========================== self #{self}"  # M1
+    base.extend(ClassMethods) # extending the class methods => class_methods do
+    base.class_eval do # the above 4 lines are compressed to included do block in concern => monkey_patch
       # before_action :do_something_before_anything
+
+      puts "=========================== self2 #{self}" # class where it is included
 
       def created_dynamically
         "created dynamically"
@@ -71,34 +74,70 @@ module M1
   module ClassMethods
     def another_class_method
       "=================================?????> another class methods"
+      # "self here is the class included"
     end
   end
+
+  def self.instance_method1
+    # self here is module
+  end
 end
 
-class Class1
+module M3
+  # extend ActiveSupport::Concern
+  #
+  # included do
+  #   # This is identical to your base.class_eval
+  #   puts "=========================== self2 #{self}" # Outputs the Class Name
+  #
+  #   def created_dynamically
+  #     "created dynamically"
+  #   end
+  # end
+  #
+  # class_methods do
+  #   # This replaces base.extend(ClassMethods)
+  # end
+end
+
+
+module M1
+  def self.included(base)
+    puts "===> self 1 #{self}"
+    puts "===> base #{base}"
+
+    base.extend(ClassMethods)
+    base.class_eval do
+      puts "===> self 2 #{self}"
+      def method_created_dynamically
+        "method_created_dynamically"
+      end
+    end
+  end
+
+  module ClassMethods
+    def class_method_1
+      puts "===> self 3 #{self}"
+    end
+  end
+
+  def instance_method1
+    puts "===> self 4 #{self.inspect}"
+  end
+
+  def self.class_method
+    puts "===> self 5 #{self.inspect}"
+  end
+
+
+end
+
+class C1
   include M1
-  def hello
-    puts M1.class_method_name
-    puts M1.class_method_name2
-    puts normal_method_name
 
-
-    puts Class1.another_class_method
-  end
 end
 
-obj1 = Class1.new
-puts obj1.hello
-puts obj1.created_dynamically
-
-class Class2
-  extend M1
-  def hello
-    puts M1.class_method_name
-    puts M1.class_method_name2
-    puts Class2.normal_method_name
-  end
-end
-
-obj2 = Class2.new
-puts obj2.hello
+puts C1.class_method_1
+c1_obj = C1.new
+puts c1_obj.instance_method1
+puts M1.class_method

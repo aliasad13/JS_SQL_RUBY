@@ -19,7 +19,7 @@ so, require searches the load path for the library. which shows us path to the r
  "/home/aliasad/.rbenv/versions/3.4.5/lib/ruby/gems/3.4.0/extensions/x86_64-linux/3.4.0/json-2.18.0",
  "/home/aliasad/.rbenv/versions/3.4.5/lib/ruby/gems/3.4.0/gems/logger-1.7.0/lib",
 
-instead if loading with the entire file name, require gives us a simpler approach with require 'json', 'date', 'set', etc
+instead of loading with the entire file name, require gives us a simpler approach with require 'json', 'date', 'set', etc
 
 require_relative: require_relative on the other hand is used to load some file we have created in our project
 and we want it loaded in our current file.

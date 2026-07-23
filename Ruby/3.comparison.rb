@@ -29,8 +29,8 @@ Learning ==, ===, eql? And equal? In ruby
 
 Checks if two objects have the same value (loose equality)
         1. 5 == 5.0  => true
-        2. ‘hello’ == hello => true
-        3. [1,2] == [1,2] => true
+
+        2. [1,2] == [1,2] => true
 
 
     2. === or case equality operator

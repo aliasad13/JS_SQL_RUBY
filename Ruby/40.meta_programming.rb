@@ -1,7 +1,10 @@
 =begin
 
   look at 0.intro for understanding why ruby supports meta programming even though it's a compiled language
-  Meta Programming refers to writing code that creates or modifies code during runtime
+#open object model of ruby, objects are never closed
+#dynamically typed language
+#interpreted language
+  Meta Programming means that ruby gives us the power to write codes that creates or modifies code during runtime
 
 =end
 
@@ -18,6 +21,15 @@ class MetaProgramming
   #define method
   define_method(:greet) do |name| # name is the parameter of def greet and code block is the block inside def greet
     "Hello #{name}"
+  end
+
+
+  def name
+    @name
+  end
+
+  def name=(value)
+    @name = value
   end
 
   #define method can be used for attribute setter and getter defnitions def @name and def @name=
@@ -39,7 +51,7 @@ class MetaProgramming
     "sorry the method #{name} was not found with args #{args} "
   end
 
-  def respond_to_missing?(name, include_private = false)
+  def respond_to_missing?(name, include_private = false)  #this means dont look for private methods, always respond false for provate methods
     true
   end
 
@@ -54,9 +66,16 @@ obj1 = MetaProgramming.new('name', '22')
 
 # 1. Dynamic method call => send / public_send
 
+
+# obj.send(:method_name, arg1, arg2, ...)
+# obj.public_send(:method_name, arg1, arg2, ...)  # only public methods called
+
+
 puts obj1.send(:method1)
 puts obj1.send(:private_method1) #send bypasses private, so use public send
-# puts @obj1.public_send(:private_method1) => private method 'private_method1' called for an instance of MetaProgrammin
+# puts @obj1.public_send(:private_method1, {}) => !! private method 'private_method1' called for an instance of MetaProgrammin
+
+
 
 # 2. defining methods dynamically
 
@@ -67,13 +86,21 @@ obj1.define_singleton_method(:singleton1) do
   "yooo Im a singleton method without parameter"
 end
 
+MetaProgramming.define_singleton_method(:singleton_for_class) do |name|
+  "#{name} #{self}"
+end
+
 obj1.define_singleton_method(:singleton2) do |value|
   "yooo Im a singleton method with #{value}"
 end
+
+puts MetaProgramming.singleton_for_class("name")
 puts obj1.singleton1
 puts obj1.singleton2('paramter')
 
-
+# define_singleton_method helps us to create singleton method dynamically, but only one at a time.
+# to create mutilple methods under the same block we use class eval and instance eval
+#
 # 3. add methods to classes and objects during runtime / Run methods in the context of any class/object during runtime.
 
 #  => class eval
@@ -88,7 +115,8 @@ MetaProgramming.class_eval do
   end
 end
 
-# instance eval method => make the object singleton object
+# instance eval method => add method for an object during runtime, make the object singleton object
+# define_singleton_method only allows one singleton method at a time, instance eval allows multiple
 
 obj1.instance_eval do
   def instance_eval_method
@@ -111,7 +139,7 @@ puts obj1.respond_to?(:cbascbaos) #without respond to missing, this will be fals
 # So isnt it class_eval.
 # well.. basically class_eval is one way we can do monkey patch
 #
-# so yeah.. basically how we overrid methods in plugins in fedena is monkey patching
+# so yeah.. this is how we override methods in plugins in fedena is monkey patching
 #
 # or
 

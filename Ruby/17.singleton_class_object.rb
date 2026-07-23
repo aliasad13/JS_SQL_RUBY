@@ -1,63 +1,50 @@
 #singleton classes are also called eigen classes or meta classes
 
-# class Dog1
-#
-# end
-#
-# dog_obj = Dog1.new
-#
-# def dog_obj.bark
-#   puts "woof"
-# end
-#
-# dog_obj.bark
-#
-# # The bark method is a singleton method because it's defined on the dog object alone, not on the Animal class itself.
-# # it wont be available for any other objects than dog_obj
-#
-# # the singleton method is same as
-# class << dog_obj
-#   def bark
-#     puts "bow"
-#   end
-# end
-#
-# # this is a class created just for the dog_obj object
-# dog_obj.bark
-#
-#
-#
-# #monkey_patch
-# #the ability to reopen already existing classes and add methods to it or modyfi existing methods in ruby is called monkey patch
-#
-# class String
-#   def reverse
-#     puts "cannot reverse"
-#   end
-#
-#   def shout
-#     puts self.upcase + "!!!!"
-#   end
-# end
-#
-# "abc".reverse
-# "abc".shout
 
-# class Animal
-#
-# end
-#
-# dog = Animal.new
-#
-# class << dog
-#   def bark
-#     "woof"
-#   end
-#   #now every method in the class is dog.method
-#   # like class < self making all methods in it class methods
-# end
-#
-# puts dog.bark
+
+
+=begin
+1. when a method is added to an object to create a singleton method, => that method is only for that object
+
+def obj.greet
+end
+
+ruby behind the curtain, creates a hidden singleton class where the method is stored
+
+class << obj
+
+def greet
+end
+
+end
+
+the object of this class is obj, but this deosnt make obj a singleton object. (Note the class is singleton but not object)
+
+greet is a singleton method ✓
+Ruby creates a hidden singleton class #<Class:obj> to store it ✓
+obj is not a "singleton object" ✗
+
+
+FOr being a singleton object, its hard, the class must have only one object
+
+so can we create a class with one object and call it singleton object ?? NO
+
+because anyone can create  new obj from the class.
+
+for being a singleton object, we must enforce that the class can have only one object
+
+class Config
+  @instance = nil
+
+  def self.instance
+    @instance ||= new  # only ever ONE instance created
+  end
+
+  private_class_method :new  # blocks anyone from calling Config.new
+end
+
+=end
+
 
 def greet
   yield("hi")

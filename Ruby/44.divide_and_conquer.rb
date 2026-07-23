@@ -1,21 +1,21 @@
 
-# quick sort
+# quick sort #finding pivot => qp
 #
 # array = [7, 2, 1, 8, 6, 3, 5, 4]
 
 def quick_sort(array, low = 0, high = array.length - 1)
-  if low < high  # when there are more than 1 elements in the array
+  if low < high  # when low != high, ie, when there is more than 1 element in the array
     pivot_index = partition(array, low, high)
     quick_sort(array,low, pivot_index - 1) # 4 after getting the pivot index, apply the same process on to either sides
-    quick_sort(array, pivot_index + 1, high)
+    quick_sort(array, pivot_index + 1, high) # we dont need pivot as we found the position of pivot already
   end
   array
 end
 
-def partition(array, low, high)
+def partition(array, low, high)z
   i = low - 1 #1 start i from 1 position less than j
   pivot = array[high]
-  (low...high).each do |j|
+  (low...high).each do |j| # dont include high as it is pivot
     if array[j] < pivot # 2 if the element at j less than pivot, increase i by 1 and swap i and j
       i += 1
       array[i], array[j] = array[j], array[i]
@@ -24,8 +24,6 @@ def partition(array, low, high)
   array[i+1],array[high] = array[high], array[i+1] #3 finally swap i+1 element and pivot, and return the pivot position(i + 1)
   i+1
 end
-
-
 
 def merge_sort(array)
   return array if array.length <= 1
@@ -61,16 +59,17 @@ arr = [8,3,5,4,7,6,1,2]
 p merge_sort(arr)
 
 
-
+#binary search should be done on a sorted array
+# divide the array until mid is our target
 def binary_search(array, low = 0, high = array.length - 1, target)
   return -1 if low > high
 
-  mid = array.length/2
+  mid = array.length/2 #at some point the target will comes as mid
 
   if target == array[mid]
     return mid
   elsif target < array[mid]
-    binary_search(array, low, mid + 1, target)
+    binary_search(array, low, mid - 1, target)
   else
     binary_search(array, mid + 1, high, target)
   end

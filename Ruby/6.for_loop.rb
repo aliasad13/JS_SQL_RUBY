@@ -314,10 +314,22 @@
 #
 #
 
-array = [1,1,2,2,2,4,3,5,5,5,5,5,6,7]
+# array = [1,1,2,2,2,4,3,5,5,5,5,5,6,7]
+#
+# hash = Hash.new(0)
+# array.each do |value|
+#   hash[value] += 1
+# end
+# puts hash.inspect
 
-hash = Hash.new(0)
-array.each do |value|
-  hash[value] += 1
+
+i = 5
+while i > 1
+  j = 1
+  while j < i
+    print j
+    j += 1
+  end
+  i-=1
+  puts
 end
-puts hash.inspect

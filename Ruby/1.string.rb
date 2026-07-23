@@ -1,14 +1,18 @@
 #docker
 
-# hash = {
-#   name: 'james',
-#   place: "NY",
+
+# status = {
+#   name: "Sun Jin woo",
+#   place: "Seoul",
 #   stat: {
 #     "rank" => 'F',
-#     "Skills" => 'L'
+#     skills: {
+#       assassin: 'A',
+#       speed: 'S',
+#       strength: 'SS'
+#     }
 #   }
 # }
-#
 # obj = {:name => "james"}
 #
 # puts 1.2.class #Float
@@ -53,6 +57,11 @@
 # puts [].empty? #true
 # person = {}
 # puts person.empty? #true
+# humanize and tableize are part of active support
+
+# "my_records".humanize => "My records"
+# "UserProfile".tableize => "user_profiles"
+
 
 # a = true
 # b = 'b'
@@ -123,6 +132,10 @@
 # puts "Hello".to_sym #converts to symbol
 # puts string.tr("o", 'l') #Helll, hlw are ylu => like gsub
 
+#garbage collection
+# GC.stat
+# GC.start
+# GC.stat => count increased => count represents no of times the GC has run
 
 # string = "  abc def  "
 # puts string.strip

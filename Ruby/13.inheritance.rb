@@ -17,7 +17,7 @@ class Super
     "Hi, my name is #{full_name}, #{age.to_s} years old from #{place}"
   end
 
-  def self.singleton_check
+  def self.singleton_check # for a class, All class methods are the class's singleton methods
     "yooo"
   end
 
@@ -35,6 +35,8 @@ class Sub < Super
   # end
   #
   def initialize(first_name, last_name, middle_name) #when u want the child to be completely different initialised
+    # this is where the object to this class is initialized.
+    # the instance variables in the initialize will act as the attributes of the object
     @first_name = first_name
     @last_name = last_name
     @middle_name = middle_name
@@ -44,8 +46,12 @@ class Sub < Super
     "#{@first_name} #{@last_name} - #{@middle_name} Lower"
   end
 
+  def something
+    full_name #picks up full name from upper class if not found in lower class
+  end
+
   # def full_name
-  #   "just overriding parent method full name"
+  #   super + " lower"
   # end
 
   def bio(age, place)
@@ -63,20 +69,29 @@ sub_object = Sub.new('sub', 'sub', 'sub')
 
 puts super_object.full_name
 puts super_object.full_name_2
-puts sub_object.full_name
+puts "=====>something #{sub_object.something}"
+puts "=====> #{sub_object.full_name}"
 puts sub_object.full_name_2
 puts sub_object.bio('18', 'Orlando')
 
 #if we call a method on a child, first it will look in child class, if not present it will look in parent class
 
+def Sub.singleton_method # => another way of creating class methods or singleton methods of class
+  "new method"
+end
 
 
-puts Super.singleton_methods # => singleton_check
-puts Sub.singleton_methods # => singleton_check
+puts "Super.singleton_methods => #{Super.singleton_methods.inspect}" # => singleton_check
+puts "Sub.singleton_methods => #{Sub.singleton_methods}" # =>
 puts Super.singleton_check # => since classes are also objects, the class methods are singleton methods
                             # => classes become singleton objects
 
+
+
 # in ruby, not just the instance methods are inherited, the class methods are also inherited.
+#
+# if a class method on parent is lets say is parent_class_method,
+# we can use the same with child using Child.parent_class_method
 # But the inheritance of class methods happens through singleton class hierarchy. That is
 # child.singleton_class < parent.singleton_class
 # that is the singleton methods of parent class is available for child class also
@@ -89,6 +104,7 @@ def sub_object.costume
 end
 
 puts "costume => #{sub_object.costume}" # => singleton object => A singleton object is an object that has its own method(any object wih its on method is a single ton object => classes also)
+puts "Sub.ancestors => #{Sub.ancestors}"
 # puts super_object.costume => undefined method
 # so what happened here is when we created singleton object super_object.costume,
 # ruby secretly creates a class just for the object super_object and the method is stored inside it, this is called a singleton class
@@ -122,6 +138,6 @@ puts "singleton_class => #{sub_object.singleton_class}"
 #However, there are instances where you want to incorporate data or behavior from several classes into a single class,
 # and Ruby allows this through the use of mixins
 
-class ABC < Upper; end
+# class ABC < Upper; end
 
 

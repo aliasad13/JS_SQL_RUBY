@@ -15,12 +15,16 @@ class Parent
   end
 
   def calling_private_using_object(obj)
-    # obj.private_method
+    obj.private_method
   end
 
   def calling_protected_using_object(obj)
-    # obj.protected_method
+    obj.protected_method
   end
+
+  # private def private_method1 # inline private
+  #   "private #{@name}"
+  # end
 
   private
 

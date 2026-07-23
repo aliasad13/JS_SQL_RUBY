@@ -14,13 +14,19 @@ puts palindrome('12').inspect
 
 #an armstrong number is a number whose sum of digits cubed is the number itself
 
-def armstrong_number_check(number)
+def armstrong_number_check(number) #procedural approach
   number_array = number.to_s.split('')
   sum = 0
   number_array.each do |value|
     sum += value.to_i ** 3
   end
   sum == number
+end
+
+def armstrong_number(number) #functional approach
+  number_array = number.to_s.split('')
+  cubes = number_array.map{|num| num.to_i**3}
+  cubes.sum == number
 end
 
 puts armstrong_number_check(153)
@@ -53,6 +59,38 @@ def nth_fibonacci(n)
 end
 puts "nth fib: #{nth_fibonacci(7)}"
 
+# =====================================================================
+#
+# FIBONACCI USING MEMO
+def nth_fib(n)
+  return 0 if n < 1
+  return 1 if n == 2 || n == 3
+
+  return nth_fib(n-1) + nth_fib(n-2)
+end
+
+def fibonacci(n)
+  fib_array = []
+  (1..n).each do |value|
+    fib_array << nth_fib(value)
+  end
+  fib_array
+end
+
+# [0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377]
+def fib_find_index_of(number)
+  (0..Float::INFINITY).each do |index|
+    #if we give 234,
+
+    return index if nth_fib(index) == number # 233 == 234 => false, next => 377 == 234 false
+    return false if nth_fib(index) > number  # 233 > 234 => false, 377 > 234 => true
+  end
+end
+
+puts fib_find_index_of(233)
+
+
+#  =============================================================
 # index of x in fibonnacci
 #
 def fibonacci_index(number)
@@ -138,6 +176,8 @@ def prime_finding(lower_limit, upper_limit)
   end
   "hello #{result_array} "
 end
+
+#next prim
 
 puts prime_finding(2, 15).inspect
 
@@ -336,6 +376,24 @@ end
 array = [1, 2, 2, 2, 3, 3]
 puts "sequence_counter: #{sequence_counter(array).inspect}"
 
+# given an array A of N integers, returns the smallest positive integer (greater than 0) that does not occur in A.
+#
+#   For example, given A = [1, 3, 6, 4, 1, 2], the function should return 5.
+#
+#   Given A = [1, 2, 3], the function should return 4.
+#
+#   Given A = [−1, −3], the function should return 1.
+
+def solution_b(array)
+  positive_array = array.select{|element| element > 0}
+  smallest_missing = 1
+  while positive_array.include?(smallest_missing)  #in this approach, we first take 1 and check if its missing, if its found we move to 2, if its found we move to 3,... if not found, we output that number
+    smallest_missing += 1
+  end
+  smallest_missing
+end
+
+puts solution_b([1, 3, 6, 4, 1, 2]).inspect
 
 
 

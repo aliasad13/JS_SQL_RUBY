@@ -5,7 +5,9 @@ def can_construct(target_word, word_bank)
     if target_word.start_with?(word)
       balance = target_word[word.length..-1]
       result = can_construct(balance, word_bank)
-      return true if result == true
+      if result
+        return true
+      end
     end
   end
 
@@ -43,7 +45,12 @@ def count_construct(target_word, word_bank)
   word_bank.each do |word|
     if target_word.start_with?(word)
       balance = target_word[word.length..-1]
-      result = count_construct(balance, word_bank) # will go through all the words in word bank. if one leads to '', returns 1. this will add to result. All the count in the current lavel is added up and retuned ti upper level which then goes to result and gets added up again to combination count 0, combination_count += result(1)
+      result = count_construct(balance, word_bank)
+      # will go through all the words in word bank.
+      # if one leads to '', returns 1. if not, it will return the combination count(last call in the method), which is zero
+      # this will add to result.
+      # All the count in the current lavel is added up and retuned ti upper level which then goes
+      # to result and gets added up again to combination count 0, combination_count += result(1)
       combination_count += result
     end
   end
@@ -67,6 +74,7 @@ def all_construct_full_explained(target, word_bank, level = 0)
     if target.start_with?(word)
       balance = target[word.length..-1]
       puts "#{indent}➡️  Trying word: #{word.inspect}, Remaining: #{balance.inspect}"
+
 
       result_2d_array = all_construct(balance, word_bank, level + 1) # result of the below node
 

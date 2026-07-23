@@ -1,27 +1,27 @@
 #
-# def greet
-#   "hello"
-# end
+def greet
+  "hello"
+end
+
+name = ->{"name is john"}
+
+
+my_hash = {
+brand: "Toyota",
+"model" =>  "Fortuner",
+:year => 2019,
+features: {
+  abs: true,
+  automatic: true,
+  sunroof: true,
+  adas: false,
+  },
+method: greet,
+name: name
+}
 #
-# name = ->{"name is john"}
 #
-#
-# my_hash = {
-# brand: "Toyota",
-# "model" =>  "Fortuner",
-# :year => 2019,
-# features: {
-#   abs: true,
-#   automatic: true,
-#   sunroof: true,
-#   adas: false,
-#   },
-# method: greet,
-# name: name
-# }
-#
-#
-# puts my_hash.inspect
+puts my_hash.inspect
 
 
 # new_hash = Hash.new("no value found")
@@ -46,7 +46,7 @@
 # new_hash.each { |key, value| print ("key = #{key} value = #{value} \n") }
 
 hash = { c: 1, a: 3, b: 2 }
-# puts hash.sort.inspect => gets sorted in decreasing order based on value
+# puts hash.sort.inspect => gets sorted in increasing order of key
 # [[:a, 3], [:b, 2], [:c, 1]]
 # hash.sort.to_h
 # => {a: 3, b: 2, c: 1}
@@ -277,15 +277,16 @@ hash = { c: 1, a: 3, b: 2 }
 # puts c
 
 
-# 1.upto(9).each { |number | print number  }
+# 1.upto(9).to_a
 # puts
-# 9.downto(1).each { |number | print number  }
+# 9.downto(1).to_a
 # puts
-# "A".upto("G").each { |number | print number  }
+# "A".upto("G").to_a
 # puts
-# 'a'.upto('g').each { |number | print number  }
+# 'a'.upto('g').to_a
 # puts
-# 'g'.downto('a').each { |number | print number  }
+# 'g'.downto('a').to_a => error, now method downto for string
+#
 
 
 # puts 9.next
@@ -308,3 +309,15 @@ hash = { c: 1, a: 3, b: 2 }
 # upto, downto
 
 #||= => conditional assignment operator
+# <=> combined comparisson operator
+
+hash = Hash.new(0)
+array = [1,2,3,3,4,4,4,5,6,7,7]
+
+array.each do |element|
+  hash[element] += 1
+end
+
+puts hash
+
+puts "s".intern

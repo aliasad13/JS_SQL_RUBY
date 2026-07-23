@@ -1,6 +1,12 @@
 require 'benchmark'
-require 'byebug'
 
+# used to solve complex problems by breaking them down into similar subproblems that repeats themselves
+# the results of the subproblems are stored in a hash(memo) or a table and is then used to solve the repeating sub problems
+# without solving them again and again utilizing the fast lookup in a hash
+# follows DRY approach, or donot solve the problem again and again
+#
+# DP => always CHOICE => choose at each stage => insert into bag or not
+# 2. optimal solution => maximum profit
 
 # def minimum_number_of_currencies(amount)
 #   currencies = [2000, 500, 200, 100, 50, 20, 10, 5, 2, 1]
@@ -22,14 +28,24 @@ require 'byebug'
 
 def bar(n)
   return if n <= 1
+  print n
+
   bar(n - 2)
 end
 
-bar(10)
+"bar => #{bar(10).inspect}"
 
+puts
 #memo stores stuffs like, f(1) => 1, f(2) => 1, f(3) => 2
 # as {1 => 1, 2 => 1, 3 => 2, 4 => 3}
 # this way if we are looking at f(2) and the memo already has 2, then pick the value from the hash
+
+def fib_no_memo(n)
+  return 0 if n.zero?
+  return 1 if n <= 2
+
+  fib(n - 1) + fib(n - 2)
+end
 
 def fib(n, memo = {})
   return memo[n] if memo.key?(n)
@@ -57,11 +73,10 @@ end
 def grid_traveller(x,y, memo = {})
   key = x.to_s + ',' + y.to_s
   return 0 if x == 0 || y == 0 # => zero ways to move if there is no grid  # => base case means where will the journey end
-  return 1 if x == 1 && y == 1 # when he reaches the last grid or if there is only one grid, hw can only move one way. so one way
+  return 1 if x == 1 && y == 1 # when he reaches the last grid or if there is only one grid, he can only move one way. so one way
   return memo[key] if memo.key?(key)
 
-
-# grid(x,y) = grid_traveller(x - 1, y) + grid_traveller(x, y - 1)
+  # grid_traveller(x - 1, y) + grid_traveller(x, y - 1) => Recursively move down (x-1) and right (y-1)
   memo[key] = grid_traveller(x - 1, y, memo) + grid_traveller(x, y - 1, memo)
 end
 
@@ -87,15 +102,16 @@ end
 
 
 def can_sum?(target_sum, array, memo = {})
+  # always visualise whats happening in the tree
   return true if target_sum.zero?
   return false if target_sum.negative?
   return memo[target_sum] if memo.keys?(target_sum)
 
    #each node is the target sum we get after subtracting
 
-  array.each do |number|
+  array.each do |number| #=
     balance = target_sum - number  # we subtract each element from the target sum and in the next level,  balance we get is passed as the target sum. this way, if we get zero any where in the tree, its a positive case
-    result = can_sum?(balance, array)
+    result = can_sum?(balance, array, memo)
     if result #only 3 results are possible, if zero => true, if negative => false, if some balance => subtract result again with next number in each loop
       memo[balance] =  true
       return true
@@ -287,17 +303,17 @@ p best_coin(amount, coins)
 
 
 
-#the ultimate aim of a knapsack method is to find the maximum value/profit/price we can carry in the bag within the given weight limit
+# the ultimate aim of a knapsack method is to find the maximum value/profit/price we can carry in the bag within the given weight limit
 # so we have to finally return the value of each item
 # at each node, a recursion happens and creates 2 different nodes skip and take. choose the node with max values from this
 # (goes through the left most first, come back one set, goes to right, comes back one step, goes to right)
 
-
+# 0 - 1 => either we take it completely or not => no fraction
+# capacity => maximum capacity the bag/knapsack can take
 
 def knapsack_0_1_dp(weights_array, values_array, capacity, index)
 
-  return 0 if capacity < 0 || index < 0   # return value 0
-
+  return 0 if capacity < 0 || index < 0   # return value 0, # profit is zero in base conditions
   if weights_array[index] > capacity #skip and go to next item in array and find its value
     return knapsack_0_1_dp(weights_array, values_array, capacity, index - 1)
   end
@@ -321,6 +337,7 @@ def knapsack_0_1_dp_memoized(weights_array, values_array, capacity, index, memo 
 
   skip = knapsack_0_1_dp_memoized(weights_array, values_array, capacity, index - 1, memo)
   take = values_array[index] + knapsack_0_1_dp_memoized(weights_array, values_array, capacity - weights_array[index], index - 1, memo) #take the value of index into the bag and reduce the capacity if the bag
+  # values_array[index] mean, the profit from current index + profit from the next one
 
   memo[key] = [skip, take].max #take the node that gives the maximum value
 

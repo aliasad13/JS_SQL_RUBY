@@ -1,3 +1,5 @@
+
+
 # def palindrome(value)
 #   string = value.to_s
 #   string_array = string.split('')

@@ -1,3 +1,19 @@
+=begin
+A linked list is a way of storing data where each item points to the next item.
+
+Instead of storing elements next to each other in memory like an array, a linked list stores them as separate objects called nodes.
+
+Each node usually contains:
+
+data → the actual value
+next pointer/reference → points to the next node
+
+[10 | • ] -> [20 | • ] -> [30 | X]
+10 points to 20
+20 points to 30
+30 points to nil (X) meaning end of list
+=end
+
 class Node
   attr_accessor :data, :next
 
@@ -10,6 +26,13 @@ class Node
 
 end
 
+# Creating a simple list:
+# a = Node.new(10)
+# b = Node.new(20)
+# c = Node.new(30)
+#
+# a.next = b
+# b.next = c
 
 class LinkedList
   attr_accessor :head

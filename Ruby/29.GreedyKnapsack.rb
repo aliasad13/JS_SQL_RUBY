@@ -68,7 +68,7 @@ def fractional_knapsack(items, capacity)  #rice, wheat, barley, dal, etc
       total_price += item.price
       remaining_capacity -= item.weight
     else
-      total_price += remaining_capacity * (item.price.to_f/ item.weight)
+      total_price += remaining_capacity * (item.price.to_f/ item.weight) #cross multiply
     end
   end
 
@@ -85,10 +85,10 @@ of the 10 kg item, only 4 kg can be added.
 
 so how can we find the price of the 4 kg item that can be added?
 
-10kg => 100
-4kg => x
+10kg => 100Rs
+4kg(remaining) => xRs
 
-4kg = 4 * 100 / 10
+x = 4 * 100 / 10
 
 =end
 

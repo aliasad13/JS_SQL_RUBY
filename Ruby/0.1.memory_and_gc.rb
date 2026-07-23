@@ -9,7 +9,7 @@ MEMORY MANAGEMENT AND GARBAGE COLLECTION IN RUBY
 
 SO WHAT ARE STACK AND HEAP
 
-  => stack memory and heap memory are 2 types of memory that stores the objects, method calls, pointers or references, etc  in ruby.
+  => stack memory and heap memory are 2 types of memory that stores the objects, method calls, pointers or references, etc in ruby.
   => some are stored in stack and some in heap. Stack is small and fast. Heap is large(finite) and slower
 
   lets take the example of a class Customer thats depicted at bottom
@@ -37,7 +37,30 @@ SO WHAT ARE STACK AND HEAP
 it is stored within the object in heap memory. so is the case of class, global variables
 **************************
 
+class Customer
 
+  attr_reader :id
+  attr_accessor :first_name, :last_name
+
+  def initialize(id, first_name, last_name)
+    @id = id
+    @first_name = first_name
+    @last_name = last_name
+  end
+
+  def full_name
+    @first_name.concat(' ', @last_name)
+  end
+
+  def something
+    something = 'something'
+    nothing = something
+  end
+end
+
+cust1 = Customer.new(1, 'Lowas', 'James')
+puts cust1.full_name
+puts cust1.inspect
 
 
 => QN. if attrubutes of objects in class can be compared to columns in tables for an object in rails,
@@ -212,27 +235,4 @@ ANS: What happens in .dup
 
 =end
 
-class Customer
 
-  attr_reader :id
-  attr_accessor :first_name, :last_name
-
-  def initialize(id, first_name, last_name)
-    @id = id
-    @first_name = first_name
-    @last_name = last_name
-  end
-
-  def full_name
-    @first_name.concat(' ', @last_name)
-  end
-
-  def something
-    something = 'something'
-    nothing = something
-  end
-end
-
-cust1 = Customer.new(1, 'Lowas', 'James')
-puts cust1.full_name
-puts cust1.inspect

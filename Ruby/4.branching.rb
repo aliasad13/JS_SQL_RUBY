@@ -11,14 +11,15 @@
 def name_and_age_checker2(age)
   case age
   when 51..Float::INFINITY then puts 'old aged'
-  when 35..50 then puts 'middle aged'
+  when 35..50
+    puts 'middle aged'
   when 18..35 then puts 'adult'
   when 0..17 then puts 'teen'
   else
     puts "unknown"
   end
 end
-name_and_age_checker2(52)
+name_and_age_checker2(36)
 
 # a = nil
 # b = false

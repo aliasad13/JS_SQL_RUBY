@@ -199,16 +199,16 @@
 # puts solution([1, 2, 3]).inspect
 # puts solution([-1, -2, -3]).inspect
 #
-# def solution_b(array)
-#   positive_array = array.select{|element| element > 0}
-#   smallest_missing = 1
-#   while positive_array.include?(smallest_missing)  #in this approach, we first take 1 and check if its missing, if its found we move to 2, if its found we move to 3,... if not found, we output that number
-#     smallest_missing += 1
-#   end
-#   smallest_missing
-# end
-#
-# puts solution_b([1, 3, 6, 4, 1, 2]).inspect
+def solution_b(array)
+  positive_array = array.select{|element| element > 0}
+  smallest_missing = 1
+  while positive_array.include?(smallest_missing)  #in this approach, we first take 1 and check if its missing, if its found we move to 2, if its found we move to 3,... if not found, we output that number
+    smallest_missing += 1
+  end
+  smallest_missing
+end
+require 'benchmark'
+
 # puts solution_b([1, 2, 3]).inspect
 # puts solution_b([-1, -2, -3]).inspect
 

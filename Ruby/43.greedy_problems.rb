@@ -128,14 +128,15 @@ def shortest_job_first(burst_times)
   burst_times.sort!
 
   total_time = 0
-  weight_time = 0
+  wait_time = 0
   index = 0
   while(index < burst_times.length - 1)
+                                      # first process waited 0s, 2nd waited 1st to complete => 1s, 3rd waited 1st to complete(1s) and 2nd t0 complete(2s) => 3s
     total_time += burst_times[index]  # 0 + 1 = 1, 1 + 2 = 3, 3 + 3 = 6, 6 + 4 = 10
-    weight_time += total_time # 1 + 3 + 6 + 10
+    wait_time += total_time # 1 + 3 + 6 + 10
     index += 1
   end
-  weight_time
+  wait_time
 end
 
 burst_times = [4, 3, 7, 1, 2]
@@ -178,35 +179,46 @@ puts can_jump([3,2,1,0,4])        # false
 
 puts "------" * 10
 
-def minj_re(arra, index=0)
-  return 0 if index >= arra.length - 1
+def min_jumps(array)
+  furthest = 0
+  current_end = 0
+  jumps = 0
 
-  min_jums = Float::INFINITY
+  (0...array.length - 1).each do |index|
+    furthest = [furthest, index + array[index]].max
 
-  (1..arra[index]).each do |step|
-    next_pos = index + step
-    minj_re(arra, next_pos)
-    min_jums = [min_jums,  1 + jumps].min
-  end
-  min_jums
-end
-def min_jumps_recursive(array, index = 0)
-  return 0 if index >= array.length - 1 # if u have reached the destination already, no of jumps u can make is 0
-  # return Float::INFINITY if array[index] == 0
-
-  min_steps = Float::INFINITY  # if we are looking for max steps, we start with 0. Here we do the oppsoite
-
-  # 1..2                      at 1st element(2) he can jump once or twice, each creates a separate recursion brach
-  (1..array[index]).each do |step|
-    next_pos = index + step #one branch is 1 step and the next branch is 2 step
-    jumps = min_jumps_recursive(array, next_pos) #how many steps he can move from next_pos
-    min_steps = [min_steps, 1 + jumps].min
+    if current_end == index
+      jumps += 1
+      current_end = furthest
+    end
   end
 
-  min_steps
+  jumps
 end
 
-puts min_jumps_recursive([2,3,1,1,4])  # => 2
+[2,4,1,1,2,5]
 
+# Given: A list of items, each with a weight and value.
+# Goal: Maximize the total value of the knapsack without exceeding the weight limit 𝑊
+def fractional_knapsack(items, capacity)
+  items = items.sort_by{|item| -(item.price.to_f/item.weight)} # 103.6/liter => sort_by per kg value
 
+  remaining_capacity = capacity
+  total_price = 0.0
+
+  items.each do |item|
+    if item.weight <= remaining_capacity
+      total_price += item.price
+      remaining_capacity -= item.weight
+    else
+      total_price += remaining_capacity * (item.price.to_f/item.weight)
+      #if remaining capacity of bag is 4kg, add the price of 4 kg of the item (4 * price of 1kg)
+    end
+  end
+
+  total_price
+end
+
+Item = Struct.new(:weight, :price)
+items = [Item.new(10, 60), Item.new(20, 100), Item.new(30, 120)]
 

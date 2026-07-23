@@ -6,7 +6,7 @@
 # if we use the struct.class, it will give Class
 # the thing with struct is that we have to give the attributes while we define structs
 
-Person = Struct.new(:name, :place)
+Person = Struct.new(:name, :place) #=> we create a class on the go
 
 person1 = Person.new('james', 'london')
 puts person1.name
@@ -42,8 +42,8 @@ puts fortuner.car_name
 
 require 'ostruct'
 
-animal = OpenStruct.new
-animal.type = "dog"
+animal = OpenStruct.new #=> we create an object on the go
+animal.type = "dog" # defining attributes on the go
 animal.breed = 'lab'
 
 puts animal
@@ -52,7 +52,7 @@ puts animal
 #With Struct, you’re essentially creating a new class "on the go," defining its attributes in one line. This avoids the boilerplate code
 # typically required when defining a class with attributes and accessor methods. You then create objects (instances) of this Struct-based class:
 
-#With OpenStruct, you’re creating an object directly without predefining a class or attributes.
+#With OpenStruct, you’re creating an object directly from Open struct without predefining a class or attributes.
 # This object can have attributes dynamically added, modified, or removed at any time.
 #
 #

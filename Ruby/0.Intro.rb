@@ -292,10 +292,10 @@ As a result of this ruby supports dynamic or meta programming where these object
 # b = A.new('object')
 # # puts b.name => 'object'
 #
-# B = A.new('Class')
+# B = A.new('Class') # trying to change class B as an object of class A like how class Module is an object of class
 # # puts B.name => 'Class'
 #
-# here name didnt become a class method for B, here B was reassigned as an object of A and lost it's place as a class
+# here name didnt become a class method for B, here B (just B, not class B) was reassigned as an object of A and lost it's place as a class
 #
 # here the same method name was not a class method and instance method,its still an instance method
 #
